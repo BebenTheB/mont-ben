@@ -1,0 +1,27 @@
+@font-face {
+  font-family: "Casual Human";
+  src: url("../CasualHuman.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Casual Human";
+  src: url("../CasualHuman-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+.stage {
+  --hand: "Casual Human", "Segoe Print", cursive;
+}
+
+.spine span, .page small, .page input, .page textarea {
+  font-family: var(--hand);
+}
+
+.page p, .page label, .page input, .page textarea, .page .entry {
+  font-size: 1.125rem;
+}

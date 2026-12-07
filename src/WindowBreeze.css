@@ -1,0 +1,77 @@
+.cafe-weather { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; image-rendering:pixelated }
+.breeze-layer { opacity:0; transition:opacity 1.8s cubic-bezier(.4,0,.2,1) }
+.breeze-layer[data-active="true"] { opacity:1 }
+
+.sky-current { animation:cafe-cloud-pass 18s ease-in-out -7s infinite alternate }
+.counter-sky-current { animation-duration:22s }
+@keyframes cafe-cloud-pass {
+  from { transform:translateX(calc(-2 * var(--drift))) }
+  to { transform:translateX(0) }
+}
+
+.canopy { animation:cafe-leaf-rustle 4.2s ease-in-out -1.2s infinite alternate }
+.canopy-1 { animation-duration:3.7s; animation-delay:-2.1s }
+.canopy-2 { animation-duration:4.7s; animation-delay:-.7s }
+@keyframes cafe-leaf-rustle {
+  0% { transform:translate(-2px,.5px) }
+  44% { transform:translate(1.5px,-1px) }
+  68% { transform:translate(.6px,0) }
+  100% { transform:translate(3px,-1.2px) }
+}
+
+.day-bird { animation:cafe-bird-pass 12s linear forwards }
+.day-wings { transform-box:fill-box; transform-origin:center; animation:cafe-bird-flap .26s steps(2,end) infinite alternate }
+@keyframes cafe-bird-pass {
+  0% { transform:translate(-28px,0) }
+  40% { transform:translate(660px,-13px) }
+  74% { transform:translate(1238px,5px) }
+  100% { transform:translate(1700px,-10px) }
+}
+@keyframes cafe-bird-flap { to { transform:scaleY(-.8) } }
+
+.sun-ray { animation:cafe-sun-breathe 7.5s ease-in-out infinite alternate }
+.ray-2 { animation-duration:9s; animation-delay:-3.2s }
+.ray-3 { animation-duration:8.2s; animation-delay:-5.1s }
+@keyframes cafe-sun-breathe {
+  from { opacity:.45; transform:translateX(-8px) }
+  to { opacity:.95; transform:translateX(10px) }
+}
+
+.twinkle-star { animation:cafe-star-twinkle 3.4s ease-in-out var(--delay,0s) infinite alternate }
+@keyframes cafe-star-twinkle {
+  0% { opacity:.22 }
+  55% { opacity:.95 }
+  100% { opacity:.4 }
+}
+
+.shooting-star { animation:cafe-meteor 1.4s cubic-bezier(.2,.7,.3,1) forwards }
+@keyframes cafe-meteor {
+  0% { opacity:0; transform:translate(60px,-32px) }
+  18% { opacity:.95 }
+  100% { opacity:0; transform:translate(-130px,70px) }
+}
+
+.night-firefly { animation:cafe-firefly 5.6s ease-in-out var(--delay,0s) infinite alternate }
+@keyframes cafe-firefly {
+  0% { opacity:.15; transform:translate(0,0) }
+  45% { opacity:.85; transform:translate(9px,-10px) }
+  100% { opacity:.25; transform:translate(-6px,-18px) }
+}
+
+.cafe-mote { opacity:0; animation:cafe-mote-drift 8.5s ease-in-out var(--delay,0s) infinite }
+@keyframes cafe-mote-drift {
+  0% { opacity:0; transform:translate(0,14px) }
+  25% { opacity:.55 }
+  75% { opacity:.42 }
+  100% { opacity:0; transform:translate(18px,-24px) }
+}
+
+.steam-wisp { opacity:0; animation:cafe-steam-rise 4.8s ease-out var(--delay,0s) infinite }
+@keyframes cafe-steam-rise {
+  0% { opacity:0; transform:translate(0,10px) scaleY(.75) }
+  22% { opacity:.24 }
+  65% { opacity:.14; transform:translate(7px,-34px) scaleY(1.05) }
+  100% { opacity:0; transform:translate(-4px,-74px) scaleY(1.15) }
+}
+
+@media (prefers-reduced-motion:reduce) { .cafe-weather { display:none } }
