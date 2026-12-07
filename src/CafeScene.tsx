@@ -1,7 +1,9 @@
+import type {CSSProperties} from 'react'
 import {NotebookArt} from './NotebookArt'
 import {WindowBreeze} from './WindowBreeze'
 import {CounterBreeze} from './CounterBreeze'
 import type {TimeOfDay} from './daylight'
+import type {RainIntensity} from './weather'
 import roomDay from '../assets/cafe-background-single-spout.png'
 import roomAfternoon from '../assets/cafe-room-afternoon.png'
 import roomNight from '../assets/cafe-room-night.png'
@@ -21,18 +23,24 @@ const COUNTER_LAYERS: {id: TimeOfDay, src: string}[] = [
   {id: 'night', src: counterNight},
 ]
 
+const TINY_RIBBONS = ['#d8725a', '#c79a4b', '#5b8fa8', '#a2678a']
+
 export function CafeScene({
   count,
   opening,
   period,
   shifting,
+  raining,
+  intensity,
 }: {
   count: number
   opening: boolean
   period: TimeOfDay
   shifting: boolean
+  raining: boolean
+  intensity: RainIntensity
 }) {
-  return <div className="scenery" data-sky={period} data-shifting={shifting} aria-hidden="true">
+  return <div className="scenery" data-sky={period} data-shifting={shifting} data-rain={raining} aria-hidden="true">
     <div className="world">
       {ROOM_LAYERS.map(layer => (
         <img
@@ -43,9 +51,18 @@ export function CafeScene({
           data-active={period === layer.id}
         />
       ))}
-      {opening && <WindowBreeze period={period} />}
+      {opening && <WindowBreeze period={period} raining={raining} intensity={intensity} />}
       <div className="tiny">
-        {Array.from({length: Math.min(count, 10)}, (_, i) => <NotebookArt index={i} key={i} />)}
+        {Array.from({length: Math.min(count, 10)}, (_, i) => (
+          <span
+            key={i}
+            className="tiny-book"
+            style={{'--i': i, '--ribbon': TINY_RIBBONS[i % 4]} as CSSProperties}
+          >
+            <i className="tiny-ribbon" />
+            <NotebookArt index={i} />
+          </span>
+        ))}
       </div>
     </div>
     <div className="counter-wrap">
@@ -59,7 +76,7 @@ export function CafeScene({
             data-active={period === layer.id}
           />
         ))}
-        {!opening && <CounterBreeze period={period} />}
+        {!opening && <CounterBreeze period={period} raining={raining} intensity={intensity} />}
       </div>
     </div>
     <div className="sky-wash" />

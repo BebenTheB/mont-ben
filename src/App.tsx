@@ -5,7 +5,9 @@ import {NotebookArt, NotebookTexture, CoverPrint, coverColor} from './NotebookAr
 import {BookOpening} from './BookOpening'
 import {SoundControl,type CafePlayer} from './SoundControl'
 import {SkyControl} from './SkyControl'
+import {WeatherControl} from './WeatherControl'
 import {useDaylight} from './daylight'
+import {useBandungWeather} from './weather'
 import {localApi} from './localLibrary'
 import logo from '../assets/logo iflab.png'
 import './style.css'
@@ -82,6 +84,7 @@ function App(){
   const [error,setError]=useState(''),[busy,setBusy]=useState(false),[ready,setReady]=useState(false)
   const player=useRef<CafePlayer>(null)
   const {period,mode,shifting,cycleMode}=useDaylight()
+  const {raining,intensity,mode:weatherMode,forecast,cycleWeather}=useBandungWeather()
   function enterCafe(){player.current?.startOnEntry();setStage('shelf')}
   const rail=useRef<HTMLDivElement>(null)
   const [picked,setPicked]=useState<number|null>(null)
@@ -154,9 +157,9 @@ function App(){
       setRecipe(current=>current && {...current,photos:[...current.photos,...urls]})
     })
   }
-  return <main className={'stage '+stage} data-sky={period} aria-busy={busy}>
-    <NotebookTexture/><CafeScene count={books.length} opening={stage==='room'} period={period} shifting={shifting}/>
-    <header>{stage==='room'?<div className="brand"><img src={logo} alt="IFLAB"/></div>:<button disabled={busy} onClick={()=>stage==='book'?goShelf():setStage('room')}>{stage==='book'?'Kembali ke rak':'Kembali ke kafe'}</button>}<div className="header-controls"><SkyControl period={period} mode={mode} onCycle={cycleMode}/><SoundControl ref={player}/></div></header>
+  return <main className={'stage '+stage} data-sky={period} data-rain={raining} aria-busy={busy}>
+    <NotebookTexture/><CafeScene count={books.length} opening={stage==='room'} period={period} shifting={shifting} raining={raining} intensity={intensity}/>
+    <header>{stage==='room'?<div className="brand"><img src={logo} alt="IFLAB"/></div>:<button disabled={busy} onClick={()=>stage==='book'?goShelf():setStage('room')}>{stage==='book'?'Kembali ke rak':'Kembali ke kafe'}</button>}<div className="header-controls"><WeatherControl raining={raining} mode={weatherMode} forecast={forecast} onCycle={cycleWeather}/><SkyControl period={period} mode={mode} onCycle={cycleMode}/><SoundControl ref={player} raining={raining}/></div></header>
     {stage==='room'&&<section className="intro" onClick={()=>{if(ready&&!busy)enterCafe()}}><h1>WELCOME</h1><button className="start" disabled={busy} onClick={event=>{event.stopPropagation();if(ready)enterCafe();else void run(refresh)}}>{ready?'PRESS ANY TO SEE':busy?'MEMUAT…':'COBA LAGI'}</button></section>}
     {stage==='shelf'&&<section className="shelf"><div className="tools"><h1>Rak buku</h1>{!books.length&&<span className="empty-shelf">Rak kosong</span>}<button className="add-book" disabled={busy} onClick={()=>titleForm('new')}>+ Buku</button></div><div className="rail" ref={rail}>{books.map((b,i)=><button disabled={busy} key={b.id} className="spine" style={{'--i':i,'--ribbon':RIBBON_COLORS[(b.id-1)%4]} as CSSProperties} data-edition={(b.id-1)%4} data-picked={b.id===picked} title={b.name} onClick={()=>void openBook(b)}><i className="spine-ribbon" aria-hidden="true"/><NotebookArt index={(b.id-1)%4}/><CoverPrint index={(b.id-1)%4}/><span>{b.name}</span></button>)}</div></section>}
     {stage==='book'&&book&&<section className="reading" data-opening={opening} style={{'--binding':coverColor(edition),'--ribbon':RIBBON_COLORS[edition]} as CSSProperties}><div className="booktools" inert={opening}><button disabled={busy} onClick={contents}>Daftar isi</button>{recipe&&!edit&&<button disabled={busy} onClick={()=>setEdit(true)}>Edit resep</button>}{!recipe&&<div className="book-actions"><button disabled={busy} onClick={()=>titleForm('rename')}>Ubah judul buku</button><button className="danger" disabled={busy} onClick={()=>void deleteBook()}>Hapus buku</button></div>}</div>

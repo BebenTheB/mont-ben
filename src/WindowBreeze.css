@@ -12,11 +12,51 @@
 .canopy { animation:cafe-leaf-rustle 4.2s ease-in-out -1.2s infinite alternate }
 .canopy-1 { animation-duration:3.7s; animation-delay:-2.1s }
 .canopy-2 { animation-duration:4.7s; animation-delay:-.7s }
+.canopy.windy { animation-duration:1.9s }
 @keyframes cafe-leaf-rustle {
   0% { transform:translate(-2px,.5px) }
   44% { transform:translate(1.5px,-1px) }
   68% { transform:translate(.6px,0) }
   100% { transform:translate(3px,-1.2px) }
+}
+
+.rain-streak-far { animation:cafe-rain-fall 1.25s linear var(--delay,0s) infinite }
+.rain-streak-near { animation:cafe-rain-fall .82s linear var(--delay,0s) infinite }
+@keyframes cafe-rain-fall {
+  0% { transform:translate(72px,-260px); opacity:0 }
+  12% { opacity:1 }
+  88% { opacity:1 }
+  100% { transform:translate(-88px,380px); opacity:0 }
+}
+
+.glass-drop { animation:cafe-glass-trickle 5.4s cubic-bezier(.4,.05,.65,.9) var(--delay,0s) infinite }
+@keyframes cafe-glass-trickle {
+  0% { transform:translateY(0); opacity:0 }
+  12% { opacity:.85 }
+  42% { transform:translateY(34px) }
+  58% { transform:translateY(42px) }
+  88% { opacity:.7 }
+  100% { transform:translateY(118px); opacity:0 }
+}
+
+.sill-splash { opacity:0; animation:cafe-sill-pop 1.5s steps(3,end) var(--delay,0s) infinite }
+@keyframes cafe-sill-pop {
+  0%,72% { opacity:0; transform:translateY(2px) scaleY(.6) }
+  82% { opacity:.85; transform:translateY(0) scaleY(1) }
+  100% { opacity:0; transform:translateY(-3px) scaleY(.8) }
+}
+
+.storm-flash { opacity:0; animation:cafe-storm-flash 14s linear infinite }
+@keyframes cafe-storm-flash {
+  0%,82%,85%,87%,100% { opacity:0 }
+  83% { opacity:.22 }
+  86% { opacity:.14 }
+}
+
+.machine-led { animation:cafe-led-pulse 3.2s ease-in-out infinite alternate }
+@keyframes cafe-led-pulse {
+  from { opacity:.5 }
+  to { opacity:1 }
 }
 
 .day-bird { animation:cafe-bird-pass 12s linear forwards }
